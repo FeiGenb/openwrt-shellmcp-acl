@@ -1,0 +1,7 @@
+# 自省类只读调用。它们是 AI 发现自己能做什么的入口,但仍然需要显式授权 ——
+# 默认拒绝意味着漏写一条规则的后果是 AI 用不了,而不是 AI 越权。
+
+read  ubus  list      # 列出对象名,无副作用
+read  ubus  describe  # 获取方法签名,无副作用
+read  uci   get       # 读取单个配置值
+read  uci   show      # 导出配置树

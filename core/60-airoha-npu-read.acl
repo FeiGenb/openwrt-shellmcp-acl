@@ -1,0 +1,18 @@
+# Airoha NPU/PPE 只读诊断(可选包 luci-app-airoha-npu 提供的 rpcd ubus 对象)。
+# 该包未安装时对象不存在,以下规则不会生效;安装后仅放行只读查询,
+# setVlanOffload/setPppoeOffload/setFlowOffload/setApModeOffload 故意不授权。
+# PON 端口拓扑、PPE 流表与硬件加速状态可经 getTopology/getPpeEntries/getStatus 读取。
+
+read  luci.airoha_npu  getStatus         # NPU 状态与 has_pon 标记
+read  luci.airoha_npu  getDashboard      # 仪表盘汇总(可带 ppe 参数)
+read  luci.airoha_npu  getTopology       # 端口/NPU 拓扑(含 PON 信息)
+read  luci.airoha_npu  getPpeEntries     # PPE 流表条目
+read  luci.airoha_npu  getTokenInfo      # NPU token 使用信息
+read  luci.airoha_npu  getFrameEngine    # 帧引擎信息
+read  luci.airoha_npu  getCryptoInfo     # 加密引擎信息
+read  luci.airoha_npu  getWifiStats      # Wi-Fi 加速统计
+read  luci.airoha_npu  getVlanOffload    # VLAN 卸载状态
+read  luci.airoha_npu  getPppoeOffload   # PPPoE 卸载状态
+read  luci.airoha_npu  getFlowOffload    # 流卸载状态
+read  luci.airoha_npu  getApModeOffload  # AP 模式卸载状态
+read  luci.airoha_npu  getDeviceMode     # 设备模式

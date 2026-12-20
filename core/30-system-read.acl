@@ -1,0 +1,6 @@
+# 系统自省。system 对象上的 reboot/watchdog 等危险方法已在 00-deny-dangerous.acl
+# 里 deny,并且 deny 层永远优先,所以这里只放行读取类方法。
+
+read  system  board       # 设备型号与固件信息
+read  system  info        # 内存与运行时间
+read  system  board.json  # 设备描述

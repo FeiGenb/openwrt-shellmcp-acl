@@ -1,0 +1,12 @@
+# 网络状态只读。renew 以 confirm 标记:它会短暂断网,必须由人显式确认,
+# 而 acl/auto 里的任何规则都无法免掉这一步(confirm 层高于 auto 层)。
+
+read   network.interface.*  status       # 连接状态、地址、DNS
+read   network.interface.*  dump         # 完整接口状态
+read   network.device       status       # 裸设备对象:含 PON WAN 设备 pon0 的链路与流量统计
+read   network.device.*     status       # 设备状态与统计
+read   network.device.*     dump         # 完整设备信息
+read   network.wireless     status       # 无线状态
+read   hostapd.*            get_clients  # 已关联客户端列表
+read   hostapd.*            get_status   # AP 运行状态
+write  network.interface.*  renew        confirm  # 会短暂断网,必须人工确认

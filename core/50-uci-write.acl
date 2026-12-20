@@ -1,0 +1,13 @@
+# UCI 写路径默认关闭 —— 本文件不授予任何权限,只把开启方式写在这里。
+# 默认拒绝的意义是:删掉规则即关闭,不需要依赖任何人记得去关。
+#
+# 要让 AI 能改配置,把下面这些行取消注释(逐条授权,不要写 uci 通配):
+#
+# write  uci  set      # 暂存单个配置值
+# write  uci  commit   # 落盘
+# write  uci  apply    # 应用;默认启动回滚定时器
+# write  uci  confirm  # 取消回滚,保留变更
+# write  uci  revert   # 丢弃变更
+#
+# apply 是唯一会真正改变运行时状态的一步,它默认带自动回滚定时器:调用方若不在
+# timeout 内 uci_confirm,mcpd 会自己把配置还原。

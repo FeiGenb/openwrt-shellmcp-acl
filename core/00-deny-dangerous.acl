@@ -1,0 +1,23 @@
+# 安全底线。本文件中的 deny 永远最高优先级,不可被 acl/auto 下的任何规则覆盖 ——
+# 层结构固化了这一点,不是靠约定。
+#
+# 语法: <access> <object-glob> <method-glob> [confirm]  # 说明
+#
+# 注: uci 与 mcpd 这两个 ubus 对象不在这里 deny —— 通用 ubus_call 通道对它们
+# 是硬性拒绝(见 mcp_tools.c 的保留对象检查),而 uci_* 工具需要走自己的授权
+# 主体 (uci, set/commit/...);若在这里 deny,会把工具本身也一起封死。
+
+deny  system                 reboot
+deny  system                 watchdog
+deny  system                 sysupgrade
+deny  system                 flash*
+deny  system                 shutdown
+deny  file                   *
+deny  rc                     init
+deny  rc                     list
+deny  network.interface.*    down
+deny  network.interface.*    delete
+deny  network.interface.*    remove
+deny  network.device.*       set_*
+deny  firewall               delete*
+deny  firewall               flush

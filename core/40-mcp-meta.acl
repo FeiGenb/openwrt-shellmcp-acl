@@ -1,0 +1,8 @@
+# mcpd 自身的元操作。
+# propose_hint 只写 hints/auto(语义说明),完全不影响权限判定 —— 权限仍由 ACL
+# 独占决定。要关闭该能力,把 access 改成 deny 或删掉这一行(默认拒绝即关闭)。
+# propose_acl 与 propose_hint 处于不同信任层级:前者只写暂存目录、不改变任何
+# 权限,批准需人工把文件移入 acl/auto/;后者直接生效,但只影响 AI 的理解。
+
+write  mcp  propose_hint  # 写入语义说明到 hints/auto;不改配置、不改权限
+write  mcp  propose_acl   # 只把规则写入 acl/pending/ —— 无人监听,批准前效果严格为零
